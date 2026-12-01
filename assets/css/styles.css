@@ -719,6 +719,25 @@ em, i { font-style: italic; }
   object-fit: cover;
   object-position: center top;
 }
+/* the photographer's credit, as a magazine runs one: a single quiet line beneath the arch in the small spaced capitals,
+   "by" in the italic serif. It hangs below the frame, so the portrait and the words beside it keep their alignment */
+.hello__portrait { position: relative; }
+.photo-credit {
+  position: absolute;
+  top: calc(100% + 16px);
+  left: 0;
+  right: 0;
+  padding-left: .28em; /* balances the spacing after the last letter, so the line sits truly centred under the arch */
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 10px;
+  line-height: 1.5;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--mute);
+}
+.photo-credit em { font-family: var(--serif); font-size: 12px; letter-spacing: .02em; text-transform: none; }
 .hello__text { grid-column: 7 / 12; display: flex; flex-direction: column; gap: clamp(28px, 3vw, 44px); }
 .hello__title {
   font-family: var(--serif);
@@ -741,7 +760,7 @@ em, i { font-style: italic; }
 .hello__body p + p { margin-top: 1.2em; }
 @media (max-width: 900px) {
   .hello { min-height: 0; }
-  .hello__portrait { grid-column: 1 / -1; justify-self: center; width: min(100%, 340px); }
+  .hello__portrait { grid-column: 1 / -1; justify-self: center; width: min(100%, 340px); margin-bottom: 32px; } /* room for the credit beneath */
   .hello__text { grid-column: 1 / -1; }
 }
 
@@ -1971,6 +1990,7 @@ em, i { font-style: italic; }
   :root { --section: 64px; --space-open: 48px; --gap: 14px; --t-title: 30px; --t-heading: 20px; --t-lead: 16px; --t-body: 15px; }
   body { font-size: 14.5px; line-height: 1.7; }
   .eyebrow { font-size: 9.5px; letter-spacing: .2em; }
+  .photo-credit { padding-left: .2em; font-size: 9.5px; letter-spacing: .2em; }
   .statement { font-size: 19px; line-height: 1.55; }
   .link { font-size: 10.5px; letter-spacing: .2em; }
   .button { min-height: 50px; padding: 0 28px; font-size: 10.5px; letter-spacing: .2em; }
